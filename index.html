@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>[Company Name] | Concrete Contractor — [City], [State]</title>
+  <meta name="description" content="[Company Name] provides expert concrete services in [City], [State]. Custom driveways, patios, foundations, and stamped concrete. Licensed, insured, [Years]+ years. Free estimates — call [Phone].">
+  <!-- Placeholder: Add Google Search Console verification meta tag -->
+  <!-- Placeholder: Add LocalBusiness + FAQ + Review JSON-LD schema before production -->
+  <style>
+    /* ===== RESET & DESIGN TOKENS ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --charcoal: #1C1A18;
+      --charcoal-light: #2D2A27;
+      --amber: #E8850C;
+      --amber-hover: #c46e08;
+      --white: #ffffff;
+      --off-white: #F6F4F0;
+      --stone: #D5CFC7;
+      --stone-dark: #9E958B;
+      --slate: #3D3833;
+      --ink: #1C1A18;
+      --text-muted: #6B6560;
+      --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-elevated: 0 6px 24px rgba(0,0,0,0.10);
+      --radius: 6px;
+      --radius-lg: 12px;
+      --nav-height: 68px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Arial Black', Impact, 'Franklin Gothic Heavy', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.10;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
+    h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+
+    .accent { color: var(--amber); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    @media (max-width: 768px) { section { padding: 48px 0; } }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-weight: 700; text-decoration: none; padding: 14px 26px;
+      border-radius: var(--radius); font-size: 0.95rem; letter-spacing: 0.3px;
+      border: none; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .btn-primary {
+      background: var(--amber); color: var(--white);
+      box-shadow: 0 2px 8px rgba(232,133,12,0.30);
+    }
+    .btn-primary:hover { background: var(--amber-hover); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,133,12,0.40); }
+    .btn-outline { background: transparent; border: 2px solid var(--white); color: var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--charcoal); }
+    .btn-white { background: var(--white); color: var(--charcoal); border: 2px solid var(--charcoal); box-shadow: var(--shadow-card); }
+    .btn-white:hover { background: var(--charcoal); color: var(--white); }
+    .btn-lg { padding: 16px 34px; font-size: 1rem; border-radius: var(--radius-lg); }
+    .btn-sm { padding: 9px 16px; font-size: 0.83rem; }
+
+    /* ===== NAVIGATION ===== */
+    .site-nav {
+      position: sticky; top: 0; z-index: 1000; background: var(--charcoal);
+      border-bottom: 3px solid var(--amber); height: var(--nav-height);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 18px; }
+    .nav-logo {
+      font-family: 'Arial Black', Impact, system-ui, sans-serif;
+      font-size: 1.25rem; font-weight: 900; color: var(--white); text-decoration: none;
+      letter-spacing: -0.5px; white-space: nowrap; line-height: 1.1; text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #c5bdb3; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .nav-phone { color: var(--amber); font-weight: 700; text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+    .nav-phone:hover { color: var(--white); }
+    .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.7rem; cursor: pointer; color: var(--white); padding: 4px; }
+    @media (max-width: 1024px) {
+      .nav-links { display: none; } .nav-cta .btn { display: none; } .mobile-menu-btn { display: block; }
+    }
+    @media (max-width: 480px) {
+      .nav-phone { font-size: 0.82rem; } .nav-logo { font-size: 1rem; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(rgba(28,26,24,0.72), rgba(28,26,24,0.78)),
+        url('https://images.unsplash.com/photo-1590674899484-d5640d9da574?w=1400&q=80');
+      background-size: cover; background-position: center 45%;
+      color: var(--white); padding: 95px 0 85px; text-align: center;
+    }
+    .hero h1 { color: var(--white); margin-bottom: 14px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .hero .hero-subtitle { font-size: 1.1rem; max-width: 620px; margin: 0 auto 26px; color: #e0d8cc; line-height: 1.5; }
+    .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.85rem; color: #d0c8b8; }
+    .hero-trust span { background: rgba(255,255,255,0.08); padding: 5px 13px; border-radius: 50px; backdrop-filter: blur(4px); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; margin-top: 28px; }
+    .hero-stat { text-align: center; min-width: 80px; }
+    .hero-stat .stat-number { font-family: 'Arial Black', Impact, sans-serif; font-size: 1.8rem; color: var(--amber); }
+    .hero-stat .stat-label { font-size: 0.8rem; color: #c0b8a8; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== TRUST BAR ===== */
+    .trust-bar { background: var(--off-white); padding: 20px 0; border-bottom: 1px solid var(--stone); }
+    .trust-bar-inner { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; text-align: center; }
+    .trust-bar-item { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--slate); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .trust-bar-item .trust-icon { font-size: 1.3rem; }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header { text-align: center; margin-bottom: 44px; }
+    .section-tag { display: inline-block; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--amber); margin-bottom: 8px; }
+    .section-header h2 { margin-bottom: 10px; }
+    .section-header p { color: var(--text-muted); max-width: 580px; margin: 0 auto; font-size: 1rem; }
+
+    /* ===== SERVICES ===== */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .service-card {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-card); border: 2px solid var(--stone);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); border-color: var(--amber); }
+    .service-card-img { width: 100%; height: 200px; object-fit: cover; display: block; background: var(--stone); }
+    .service-card-body { padding: 20px 18px; }
+    .service-card-body h3 { margin-bottom: 5px; font-size: 1.15rem; }
+    .service-card-body p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-us { background: var(--off-white); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .why-card {
+      background: var(--white); padding: 24px 20px; border-radius: var(--radius);
+      box-shadow: var(--shadow-card); border-left: 4px solid var(--amber); transition: transform 0.2s;
+    }
+    .why-card:hover { transform: translateY(-2px); }
+    .why-card .why-icon { font-size: 1.9rem; margin-bottom: 8px; }
+    .why-card h3 { font-size: 1.05rem; margin-bottom: 5px; text-transform: uppercase; }
+    .why-card p { color: var(--text-muted); font-size: 0.88rem; }
+
+    /* ===== REVIEWS ===== */
+    .reviews-summary { text-align: center; margin-bottom: 32px; }
+    .reviews-summary .big-stars { font-size: 2.2rem; color: #f59e0b; letter-spacing: 3px; }
+    .reviews-summary .rating-number { font-family: 'Arial Black', Impact, sans-serif; font-size: 2.8rem; color: var(--ink); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .review-card {
+      background: var(--white); padding: 22px; border-radius: var(--radius);
+      box-shadow: var(--shadow-card); border: 1px solid var(--stone);
+    }
+    .review-card .review-stars { color: #f59e0b; letter-spacing: 2px; margin-bottom: 6px; }
+    .review-card .review-text { color: var(--slate); font-size: 0.9rem; margin-bottom: 10px; line-height: 1.5; }
+    .review-card .review-author { font-weight: 700; color: var(--ink); text-transform: uppercase; font-size: 0.85rem; }
+    .review-quote-highlight {
+      background: var(--charcoal); color: var(--white); border-left: 4px solid var(--amber);
+      padding: 16px 20px; margin: 20px auto; max-width: 680px;
+      border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; font-size: 0.95rem;
+    }
+    .review-quote-highlight strong { color: var(--amber); }
+
+    /* ===== PROJECTS GALLERY ===== */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .gallery-item {
+      position: relative; aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden;
+      cursor: pointer; border: 2px solid var(--stone); transition: transform 0.2s, border-color 0.2s;
+      background-size: cover; background-position: center;
+    }
+    .gallery-item:hover { transform: scale(1.02); border-color: var(--amber); }
+    .gallery-item .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75)); color: white;
+      padding: 14px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .gallery-item .gallery-badge {
+      position: absolute; top: 10px; left: 10px; background: var(--amber); color: var(--white);
+      padding: 3px 9px; border-radius: 3px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.94); z-index: 3000; align-items: center; justify-content: center; flex-direction: column;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 92%; max-height: 82%; border-radius: var(--radius); border: 3px solid var(--white); }
+    .lightbox-close { position: absolute; top: 18px; right: 28px; font-size: 2.4rem; color: white; cursor: pointer; font-weight: bold; background: none; border: none; }
+
+    /* ===== PROCESS ===== */
+    .process { background: var(--off-white); }
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    .process-step {
+      text-align: center; padding: 24px 14px; background: var(--white);
+      border-radius: var(--radius); box-shadow: var(--shadow-card); border-top: 3px solid var(--amber);
+    }
+    .process-step .step-number {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 50%; background: var(--charcoal);
+      color: var(--amber); font-family: 'Arial Black', Impact, sans-serif; font-size: 1.2rem; margin-bottom: 10px;
+    }
+    .process-step h3 { font-size: 1rem; margin-bottom: 4px; text-transform: uppercase; }
+    .process-step p { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* ===== ABOUT ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-image { width: 100%; border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; box-shadow: var(--shadow-elevated); background: var(--stone); border: 3px solid var(--stone); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .about-stat-item { text-align: center; padding: 14px; background: var(--charcoal); border-radius: var(--radius); color: var(--white); }
+    .about-stat-item .stat-num { font-family: 'Arial Black', Impact, sans-serif; font-size: 1.5rem; color: var(--amber); }
+    .about-stat-item small { color: #b0a89a; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.7rem; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
+    /* ===== SERVICE AREA ===== */
+    .map-placeholder {
+      width: 100%; height: 320px; background: var(--stone); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center; color: var(--stone-dark);
+      font-weight: 700; border: 2px dashed var(--stone-dark); margin-top: 22px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .cities-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; justify-content: center; }
+    .city-tag {
+      background: var(--charcoal); color: var(--white); padding: 8px 16px; border-radius: 3px;
+      font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq { background: var(--off-white); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-card); border: 1px solid var(--stone); overflow: hidden; }
+    .faq-question {
+      width: 100%; padding: 16px 20px; text-align: left; background: none; border: none;
+      font-weight: 700; font-size: 0.95rem; color: var(--ink); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; font-family: inherit;
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .faq-question:hover { color: var(--amber); }
+    .faq-question .faq-icon { font-size: 1.3rem; transition: transform 0.2s; flex-shrink: 0; margin-left: 10px; font-weight: 400; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { padding: 0 20px 16px; color: var(--text-muted); font-size: 0.9rem; display: none; }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ===== LEAD CAPTURE ===== */
+    .lead-capture { background: linear-gradient(135deg, var(--charcoal), var(--charcoal-light)); color: var(--white); text-align: center; }
+    .lead-capture h2 { color: var(--white); }
+    .lead-capture p { color: #c5bdb0; max-width: 520px; margin: 0 auto 22px; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .contact-form { background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow-elevated); border: 2px solid var(--stone); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label { font-weight: 700; font-size: 0.83rem; color: var(--slate); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 2px solid var(--stone); border-radius: var(--radius);
+      font-family: inherit; font-size: 0.95rem; background: var(--off-white); transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--amber); outline: none; box-shadow: 0 0 0 3px rgba(232,133,12,0.08); }
+    .contact-info-side { display: flex; flex-direction: column; gap: 16px; }
+    .contact-info-card { background: var(--charcoal); color: var(--white); padding: 18px; border-radius: var(--radius); display: flex; align-items: flex-start; gap: 10px; }
+    .contact-info-card .info-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .contact-info-card strong { color: var(--amber); }
+    .contact-info-card a { color: var(--white); text-decoration: none; }
+    .contact-info-card a:hover { color: var(--amber); }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+    /* ===== STICKY MOBILE BAR ===== */
+    .mobile-sticky-bar {
+      display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--charcoal); padding: 7px 14px; border-top: 3px solid var(--amber);
+      z-index: 2000; gap: 8px; box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
+    }
+    .mobile-sticky-bar .btn { flex: 1; font-size: 0.85rem; padding: 12px 12px; }
+    @media (max-width: 768px) { .mobile-sticky-bar { display: flex; } body { padding-bottom: 80px; } }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--charcoal); color: #b0a89a; padding: 48px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; margin-bottom: 28px; }
+    .footer-col h4 { color: var(--white); margin-bottom: 12px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
+    .footer-col a, .footer-col p { color: #b0a89a; text-decoration: none; font-size: 0.85rem; display: block; margin-bottom: 5px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--amber); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px; text-align: center; font-size: 0.8rem; color: #7a7268; text-transform: uppercase; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">[Company<span>Name</span>]</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:+15550000000" class="nav-phone">📞 [Phone]</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Free Estimate</a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <!-- Placeholder: Replace background image with real concrete pour/project photo -->
+  <header class="hero">
+    <div class="container">
+      <h1>Concrete That<br>Stands the Test of Time.</h1>
+      <p class="hero-subtitle">Custom driveways, patios, foundations, and stamped concrete — poured with precision by a licensed, insured team with over [Years] years of experience serving [City] and surrounding areas.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary btn-lg">Request Free Estimate</a>
+        <a href="tel:+15550000000" class="btn btn-outline btn-lg">📞 Call [Phone]</a>
+      </div>
+      <div class="hero-trust">
+        <span>✅ Licensed #[License]</span>
+        <span>✅ Fully Insured</span>
+        <span>✅ Locally Owned</span>
+        <span>✅ [Years]+ Years</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="stat-number">[Rating] ⭐</div><div class="stat-label">Google Rating</div></div>
+        <div class="hero-stat"><div class="stat-number">[Years]+</div><div class="stat-label">Years Exp.</div></div>
+        <div class="hero-stat"><div class="stat-number">[Projects]+</div><div class="stat-label">Projects Done</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TRUST BAR ===== -->
+  <div class="trust-bar">
+    <div class="container trust-bar-inner">
+      <div class="trust-bar-item"><span class="trust-icon">🛡️</span> Licensed & Insured</div>
+      <div class="trust-bar-item"><span class="trust-icon">⭐</span> [Rating]/5 Rating</div>
+      <div class="trust-bar-item"><span class="trust-icon">📅</span> [Years]+ Years</div>
+      <div class="trust-bar-item"><span class="trust-icon">💰</span> Free Estimates</div>
+      <div class="trust-bar-item"><span class="trust-icon">🏗️</span> Quality Guaranteed</div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Pour</span>
+        <h2>Our <span class="accent">Concrete Services</span></h2>
+        <p>From a simple walkway to a complete backyard transformation — every pour is backed by decades of experience and an obsession with quality.</p>
+      </div>
+      <div class="services-grid">
+        <!-- Placeholder: Replace images with real project photos; customize service names -->
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1625602812206-5ec545c123e3?w=600&q=80" alt="Custom Driveways" class="service-card-img" loading="lazy">
+          <div class="service-card-body">
+            <h3>Custom Driveways</h3>
+            <p>Beautiful, durable concrete driveways designed to handle heavy vehicles and harsh weather — broom finish, exposed aggregate, or stamped.</p>
+            <a href="#contact" class="btn btn-white btn-sm">Get Quote →</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1590674899484-d5640d9da574?w=600&q=80" alt="Patios" class="service-card-img" loading="lazy">
+          <div class="service-card-body">
+            <h3>Patios & Outdoor Living</h3>
+            <p>Transform your backyard with a custom concrete patio — stamped, stained, or polished to match your vision and lifestyle.</p>
+            <a href="#contact" class="btn btn-white btn-sm">Get Quote →</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80" alt="Foundations" class="service-card-img" loading="lazy">
+          <div class="service-card-body">
+            <h3>Foundations & Slabs</h3>
+            <p>Solid, level, perfectly engineered foundations for homes, garages, sheds, and additions — the right base for any structure.</p>
+            <a href="#contact" class="btn btn-white btn-sm">Get Quote →</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=80" alt="Stamped Decorative Concrete" class="service-card-img" loading="lazy">
+          <div class="service-card-body">
+            <h3>Stamped Decorative Concrete</h3>
+            <p>The look of stone, brick, or tile at a fraction of the cost — custom patterns and colors that elevate your curb appeal.</p>
+            <a href="#contact" class="btn btn-white btn-sm">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Choose Us</span>
+        <h2>Built on <span class="accent">Strength & Trust</span></h2>
+        <p>We've earned our reputation one pour at a time. Here's why [City] homeowners choose [Company Name].</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">📋</div>
+          <h3>Licensed & Insured</h3>
+          <p>Fully licensed by the state and carrying comprehensive liability insurance — your property is protected from start to finish.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💎</div>
+          <h3>Upfront Pricing</h3>
+          <p>Detailed written estimates before any work begins. No hidden fees, no surprise charges. You'll know exactly what your project costs.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h3>On-Time Completion</h3>
+          <p>We show up when we say we will and finish on schedule. Your time is valuable — we respect it.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎯</div>
+          <h3>Precision Workmanship</h3>
+          <p>Perfectly leveled, square, and finished. We treat every pour like it's going in our own backyard.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🏆</div>
+          <h3>[Years]+ Years of Mastery</h3>
+          <p>Over [Years] years of hands-on concrete experience. We've poured thousands of yards — and we get it right every time.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">✅</div>
+          <h3>Satisfaction Guaranteed</h3>
+          <p>If you're not completely satisfied with the finished product, we'll make it right. Period.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2>What Our <span class="accent">Customers Say</span></h2>
+        <p>Real reviews from real homeowners across [City] and surrounding areas.</p>
+      </div>
+      <div class="reviews-summary">
+        <div class="big-stars">★★★★★</div>
+        <div class="rating-number">[Rating] / 5</div>
+        <p style="color:var(--text-muted);">Based on [Review Count] verified reviews</p>
+      </div>
+      <!-- Placeholder: Replace with real customer reviews -->
+      <div class="review-quote-highlight">
+        <strong>[Reviewer Name]:</strong> "[Paste a standout quote — something about quality of the pour, fair pricing, or fast completion.]"
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"[Paste full review text here — keep exactly as written, only correct obvious typos.]"</p>
+          <p class="review-author">[Reviewer Name 1]</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"[Paste full review text here.]"</p>
+          <p class="review-author">[Reviewer Name 2]</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"[Paste full review text here.]"</p>
+          <p class="review-author">[Reviewer Name 3]</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"[Paste full review text here.]"</p>
+          <p class="review-author">[Reviewer Name 4]</p>
+        </div>
+      </div>
+      <!-- Placeholder: Insert live Google Place ID or review embed widget here -->
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS GALLERY ===== -->
+  <section id="projects" style="background:var(--off-white);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Work</span>
+        <h2>Featured <span class="accent">Projects</span></h2>
+        <p>Browse our portfolio of completed concrete projects. Every image represents a satisfied customer.</p>
+      </div>
+      <!-- Placeholder: Replace all images with real before/after project photos -->
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1590674899484-d5640d9da574?w=800&q=80" style="background-image:url('https://images.unsplash.com/photo-1590674899484-d5640d9da574?w=500&q=80');">
+          <span class="gallery-badge">Before</span>
+          <span class="gallery-label">Driveway Tear-Out — [City], [State]</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1625602812206-5ec545c123e3?w=800&q=80" style="background-image:url('https://images.unsplash.com/photo-1625602812206-5ec545c123e3?w=500&q=80');">
+          <span class="gallery-badge">After</span>
+          <span class="gallery-label">New Driveway — [City], [State]</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&q=80" style="background-image:url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=500&q=80');">
+          <span class="gallery-label">Backyard Patio — [City], [State]</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80" style="background-image:url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=500&q=80');">
+          <span class="gallery-label">Stamped Concrete — [City], [State]</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1591955506264-3f5a6834570a?w=800&q=80" style="background-image:url('https://images.unsplash.com/photo-1591955506264-3f5a6834570a?w=500&q=80');">
+          <span class="gallery-label">Foundation Pour — [City], [State]</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=500&q=80');">
+          <span class="gallery-label">Walkway Install — [City], [State]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <img src="" alt="Project detail enlarged" id="lightboxImg">
+  </div>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2>From Estimate <span class="accent">to Pour</span></h2>
+        <p>Getting your concrete project started is straightforward. Here's our proven process.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h3>Free On-Site Estimate</h3>
+          <p>We visit your property, discuss your vision, take measurements, and provide a detailed written quote — same day.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h3>Site Prep & Grading</h3>
+          <p>Our crew handles demolition, excavation, grading, and form-setting — prepping your site for a perfect pour.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h3>Precision Pour & Finish</h3>
+          <p>Concrete arrives, we pour, level, and finish with meticulous attention — broom, stamped, or polished to your spec.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h3>Cure, Clean & Walkthrough</h3>
+          <p>We handle curing, clean up completely, and walk you through the finished project to ensure your satisfaction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Us</span>
+        <h2>The <span class="accent">Team</span> Behind the Pour</h2>
+      </div>
+      <div class="about-grid">
+        <!-- Placeholder: Replace with real owner/crew photo -->
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="[Company Name] crew" class="about-image" loading="lazy">
+        <div>
+          <h3 style="margin-bottom:10px;">Locally Owned. Family Operated. Concrete Experts.</h3>
+          <p style="color:var(--text-muted);margin-bottom:14px;">[Company Name] has been pouring concrete across [City] and surrounding communities for over [Years] years. We're not a franchise or a subcontractor network — we're a hands-on crew that shows up, works hard, and takes pride in every square foot we pour.</p>
+          <p style="color:var(--text-muted);margin-bottom:14px;">From a simple walkway to a complete backyard transformation, we bring the same level of care, precision, and craftsmanship to every job. That's why most of our work comes from repeat customers and referrals.</p>
+          <div class="about-stats">
+            <div class="about-stat-item"><div class="stat-num">[Years]+</div><small>Years Exp.</small></div>
+            <div class="about-stat-item"><div class="stat-num">[Projects]+</div><small>Projects Done</small></div>
+            <div class="about-stat-item"><div class="stat-num">[Rating] ⭐</div><small>Rating</small></div>
+            <div class="about-stat-item"><div class="stat-num">Licensed</div><small>#[License]</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICE AREA ===== -->
+  <section id="service-area" style="background:var(--off-white);">
+    <div class="container text-center">
+      <div class="section-header">
+        <span class="section-tag">Service Area</span>
+        <h2>Proudly Serving <span class="accent">[Region]</span></h2>
+        <p>We pour concrete for homeowners and businesses throughout [City] and all surrounding communities.</p>
+      </div>
+      <!-- Placeholder: Replace with real embedded Google Map -->
+      <div class="map-placeholder">
+        🗺️ Google Map Embed — insert real map iframe for production
+      </div>
+      <div class="cities-grid">
+        <span class="city-tag">[City 1]</span>
+        <span class="city-tag">[City 2]</span>
+        <span class="city-tag">[City 3]</span>
+        <span class="city-tag">[City 4]</span>
+        <span class="city-tag">[City 5]</span>
+        <span class="city-tag">[City 6]</span>
+        <span class="city-tag">[City 7]</span>
+        <span class="city-tag">[City 8]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Common <span class="accent">Questions</span></h2>
+        <p>Straight answers about concrete projects, pricing, and what to expect.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-question">How much does a concrete driveway/patio cost? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Every project is unique — square footage, site prep, finish type, and access all affect pricing. We provide free, detailed written estimates with no obligation. Our pricing is competitive and transparent — you'll know exactly what your project costs before we start.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Are you licensed and insured? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Yes. We carry a current state contractor license and full liability and workers' compensation insurance. Your property is fully protected throughout the entire project.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long does a typical project take? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Most residential projects — driveways, patios, walkways — are completed within 2–5 days from demolition to finished pour. Larger projects may take longer. We'll give you a clear timeline during your estimate.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Will the concrete crack over time? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">All concrete can develop hairline cracks over decades — but proper site prep, quality mix, reinforcement, and control joints dramatically minimize this. We stand behind our work with a satisfaction guarantee.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do you offer stamped or decorative concrete? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Absolutely. We specialize in stamped, stained, and exposed aggregate finishes that give you the look of premium materials at a fraction of the cost. Ask to see samples during your estimate.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEAD CAPTURE ===== -->
+  <section class="lead-capture" id="lead">
+    <div class="container">
+      <h2>Ready to Start Your Concrete Project?</h2>
+      <p>Join hundreds of satisfied homeowners across [City]. Request your free, no-obligation estimate today — we'll respond within hours.</p>
+      <a href="#contact" class="btn btn-primary btn-lg">Get My Free Estimate →</a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact Us</span>
+        <h2>Request Your <span class="accent">Free Estimate</span></h2>
+        <p>Fill out the form below or call [Phone]. We'll get back to you fast — usually same day.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form">
+          <form id="quoteForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required placeholder="John Smith">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="(555) 555-0100">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com">
+              </div>
+              <div class="form-group">
+                <label for="service">Service Needed *</label>
+                <select id="service" name="service" required>
+                  <option value="">— Select a Service —</option>
+                  <option value="Driveways">Custom Driveways</option>
+                  <option value="Patios">Patios & Outdoor Living</option>
+                  <option value="Foundations">Foundations & Slabs</option>
+                  <option value="Stamped">Stamped Decorative Concrete</option>
+                  <option value="Other">Other / Multiple Services</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell us about your project, approximate size, preferred timeline..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Send My Request →</button>
+            <p style="font-size:0.78rem;margin-top:9px;color:var(--text-muted);text-align:center;">Preview mode — shows confirmation, doesn't send data yet.</p>
+          </form>
+          <div id="formConfirmation" style="display:none;background:#eef7ee;padding:22px;border-radius:6px;margin-top:18px;text-align:center;font-weight:700;color:#2a4a2a;">
+            ✅ Thank you! Your request has been received (demo mode). We'll contact you within hours.
+          </div>
+        </div>
+        <div class="contact-info-side">
+          <div class="contact-info-card">
+            <span class="info-icon">📞</span>
+            <div><strong>Call Us</strong><br><a href="tel:+15550000000">[Phone]</a><br><small style="color:#b0a89a;">Free estimates — call anytime</small></div>
+          </div>
+          <div class="contact-info-card">
+            <span class="info-icon">📍</span>
+            <div><strong>Location</strong><br><span style="color:#b0a89a;">[Street Address]<br>[City], [State] [ZIP]</span></div>
+          </div>
+          <div class="contact-info-card">
+            <span class="info-icon">📧</span>
+            <div><strong>Email</strong><br><a href="mailto:[Email]">[Email]</a></div>
+          </div>
+          <div class="contact-info-card">
+            <span class="info-icon">🕐</span>
+            <div><strong>Hours</strong><br><span style="color:#b0a89a;">Mon–Fri: 7am–5pm<br>Sat: By appointment</span></div>
+          </div>
+          <div class="contact-info-card">
+            <span class="info-icon">🛡️</span>
+            <div><strong>License</strong><br><span style="color:#b0a89a;">State License #[License Number]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STICKY MOBILE BAR ===== -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:+15550000000" class="btn btn-primary">📞 Call Now</a>
+    <a href="#contact" class="btn btn-outline" style="border-color:var(--amber);color:var(--amber);">Free Estimate</a>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>[Company Name]</h4>
+          <p>Licensed & insured concrete contractor. Serving [City], [State] and surrounding areas with quality concrete work since [Year].</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Custom Driveways</a>
+          <a href="#services">Patios & Outdoor Living</a>
+          <a href="#services">Foundations & Slabs</a>
+          <a href="#services">Stamped Decorative Concrete</a>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#about">About Us</a>
+          <a href="#projects">Projects</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📞 [Phone]</p>
+          <p>📧 [Email]</p>
+          <p>📍 [City], [State]</p>
+          <p style="margin-top:6px;">🔗 Facebook (placeholder)</p>
+          <p>📷 Instagram (placeholder)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> [Company Name]. All rights reserved. | Privacy Policy | Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        if (src) { lightboxImg.src = src; lightbox.classList.add('active'); }
+      });
+    });
+    document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('active'); });
+
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('formConfirmation').style.display = 'block';
+    });
+  </script>
+
+  <!--
+    ==========================================
+    PLACEHOLDER REPLACEMENT GUIDE:
+    Replace every [bracketed item] with real data:
+
+    [Company Name]  → Real business name
+    [Phone]         → Real phone number (update nav + hero + contact + footer)
+    [City], [State] → Real location
+    [Years]         → Actual years in business
+    [License]       → Real license number
+    [Rating]        → Real star rating (e.g., 4.8)
+    [Review Count]  → Actual total review count
+    [Projects]      → Approximate total projects completed
+    [Year]          → Founding year
+    [Email]         → Real email address
+    [Street Address], [ZIP] → Real address
+    [Region]        → Service region name
+
+    IMAGES TO REPLACE:
+    - Hero background → Real pour/project photo
+    - 4 service card images → Real project photos
+    - 6 gallery images → Real before/after photos
+    - About team photo → Real owner/crew photo
+
+    REVIEWS:
+    - Replace all placeholder review text with real verbatim reviews
+    - Replace reviewer names
+
+    BEFORE PRODUCTION:
+    - Add Google Map embed (replace map placeholder div)
+    - Add social media links (replace placeholders)
+    - Add JSON-LD schema (LocalBusiness + FAQ + Review)
+    - Connect form backend (Formspree, Netlify, PHP)
+    - Add Google Search Console verification
+    ==========================================
+  -->
+</body>
+</html>
